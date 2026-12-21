@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\ForStudy\\Actual\\CSharpLessons\\Days\\GroupProject1\\GroupProject1\\GroupProject1.csproj": {}
+    "C:\\Users\\Алексей\\source\\repos\\Popkovskiy\\GroupProject1\\GroupProject1.csproj": {}
   },
   "projects": {
-    "D:\\ForStudy\\Actual\\CSharpLessons\\Days\\GroupProject1\\GroupProject1\\GroupProject1.csproj": {
+    "C:\\Users\\Алексей\\source\\repos\\Popkovskiy\\GroupProject1\\GroupProject1.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\ForStudy\\Actual\\CSharpLessons\\Days\\GroupProject1\\GroupProject1\\GroupProject1.csproj",
+        "projectUniqueName": "C:\\Users\\Алексей\\source\\repos\\Popkovskiy\\GroupProject1\\GroupProject1.csproj",
         "projectName": "GroupProject1",
-        "projectPath": "D:\\ForStudy\\Actual\\CSharpLessons\\Days\\GroupProject1\\GroupProject1\\GroupProject1.csproj",
-        "packagesPath": "C:\\Users\\NERD_gif\\.nuget\\packages\\",
-        "outputPath": "D:\\ForStudy\\Actual\\CSharpLessons\\Days\\GroupProject1\\GroupProject1\\obj\\",
+        "projectPath": "C:\\Users\\Алексей\\source\\repos\\Popkovskiy\\GroupProject1\\GroupProject1.csproj",
+        "packagesPath": "C:\\Users\\Алексей\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Алексей\\source\\repos\\Popkovskiy\\GroupProject1\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\NERD_gif\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Алексей\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -45,7 +45,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "11.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -67,7 +67,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
