@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace GroupProject1
+﻿namespace GroupProject1
 {
-    internal class Freequency
+    public enum Frequency
     {
+        Weekly,
+        Monthly,
+        Yearly
     }
 }
