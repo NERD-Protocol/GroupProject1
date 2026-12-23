@@ -4,17 +4,43 @@ namespace GroupProject1
 {
     class Article
     {
-        public Person Author { get; set; }
-
+        private Person author;
+        /// <summary>
+        /// Данные автора статьи
+        /// </summary>
+        /// <exception cref="ArgumentNullException">Если значение равно null</exception>
+        public Person Author 
+        {
+            get => author;
+            set=> author = value ?? throw new ArgumentNullException(nameof(value),"Автор не может быть пустышкой(ака Null-ик)");
+        }
+        private string title;
         /// <summary>
         /// Название статьи
         /// </summary>
-        public string Title { get; set; }
+        public string Title 
+        { 
+            get=> title;
+            set => title = string.IsNullOrWhiteSpace(value)
+                ? throw new ArgumentException("Название статьи не может быть empty/hollow(пустой типо)")
+                : value;
 
+        }
+        private double rating;
         /// <summary>
         /// Рейтинг статьи
         /// </summary>
-        public double Rating { get; set; }
+        /// <value>Принимает значения от 0 до 10</value>
+        /// <exception cref="ArgumentOutOfRangeException">Если рейтинг меньше 0 или больше 10</exception>
+       
+        public double Rating 
+        {
+            get => rating;
+            set => rating = (value >= 0 && value <= 10)
+                ? value
+                : throw new ArgumentOutOfRangeException(nameof(value),"Рейтинг от 0 до 10");
+
+        }
 
         /// <summary>
         /// Конструктор без параметров, инициализирующий все свойства класса некоторыми значениями по умолчанию
@@ -46,4 +72,4 @@ namespace GroupProject1
         }
     }
 }
-// Рейтинг от 0 до 10, имя валидацию на Null/пустую строку, 
+ 
