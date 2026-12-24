@@ -107,5 +107,52 @@
         /// </summary>
         /// <returns>строка только имени и фамилии</returns>
         public virtual string ToShortString() => $"{Name} {SurName}";
+
+        /// <summary>
+        /// Сравнивает текущий объект с переданным объектом.
+        /// Объекты считаются равными, если совпадают имя,
+        /// фамилия и дата рождения.
+        /// </summary>
+        /// <returns>true, если объекты равны, иначе false</returns>
+        public override bool Equals(object? obj) //Нулик трабл шутинг пиф паф бим бим бам бам
+        {
+            if (obj is not Person person)
+                return false;
+
+            return Name == person.Name
+                && SurName == person.SurName
+                && Birthday == person.Birthday;
+        }
+
+        /// <returns>Хэш-код объекта</returns>
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Name, SurName, Birthday);
+        }
+
+        public static bool operator ==(Person left, Person right)
+        {
+            if (ReferenceEquals(left, right))
+                return true;
+
+            if (left is null || right is null)
+                return false;
+
+            return left.Equals(right);
+        }
+
+        public static bool operator !=(Person left, Person right)
+        {
+            return !(left == right);
+        }
+
+        /// <summary>
+        /// Создаёт полную копию текущего объекта Person.
+        /// </summary>
+        /// <returns>Новый объект Person</returns>
+        public object DeepCopy()
+        {
+            return new Person(Name, SurName, Birthday);
+        }
     }
 }

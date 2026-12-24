@@ -3,7 +3,7 @@
 //необходимо было скрыть предупреждения с этого файла, так как мешает смотреть предупреждения в других файлах. В будующем заккоментируй, если захочешь предупреждения исправить
 #pragma warning disable CS8618 // Поле, не допускающее значения NULL, должно содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения, допускающего значение NULL.
 
-    class Article
+    class Article : IRateAndCopy
     {
         private Person author;
         /// <summary>
@@ -70,6 +70,16 @@
         public override string ToString()
         {
             return $"Автор: {Author.ToShortString()}, Название: \"{Title}\", Рейтинг: {Rating:F1}";
+        }
+   
+        /// <returns>Полная копия объекта Article</returns>
+        public object DeepCopy()
+        {
+            return new Article(
+                (Person)Author.DeepCopy(),
+                Title,
+                Rating
+            );
         }
     }
 }
