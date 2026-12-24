@@ -145,8 +145,10 @@ namespace GroupProject1
         /// </summary>
         public void AddArticles(params Article[] articles)
         {
-            Array.Resize(ref articleList, articleList.Length + articles.Length);
-            Array.Copy(articles, 0, articleList, articleList.Length, articles.Length);
+            int bufLength = articleList.Length;
+
+            Array.Resize(ref articleList, bufLength + articles.Length);
+            Array.Copy(articles, 0, articleList, bufLength, articles.Length);
         }
 
         /// <summary>
