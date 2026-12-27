@@ -1,37 +1,15 @@
-﻿using System.Diagnostics.Contracts;
-using System.Reflection;
-using System.Runtime.CompilerServices;
+﻿using System.Collections;
 
 namespace GroupProject1
 {
-    class Magazine
+    class Magazine : Edition, IRateAndCopy, IEnumerable
     {
-        private string name = "unknown";
+        private double rating = 0;
         private Frequency frequency = Frequency.Weekly;
-        private DateTime releaseDate = DateTime.Now.Date;
-        private int releaseNum = 0;
-        private Article[] articleList = Array.Empty<Article>();
+        private ArrayList editorsList = new();
+        private ArrayList articlesList = new();
 
         #region свойства
-
-        /// <summary>
-        /// Принимает любое строковое значение, кроме null или если строка пустая
-        /// </summary>
-        /// <returns>Строку с именем журнала</returns>
-        /// <exception cref="ArgumentException"></exception>
-        /// <exception cref="ArgumentNullException"></exception>
-        public string Name
-        {
-            get => name;
-            set
-            {
-                if (value is null)
-                    throw new ArgumentNullException(nameof(value), "Значение равно null");
-                if (string.IsNullOrWhiteSpace(value))
-                    throw new ArgumentException("Вводимое значение является пустой строкой");
-                name = value;
-            }
-        }
 
         /// <summary>
         /// Показывает частоту выхода журнала
@@ -45,46 +23,36 @@ namespace GroupProject1
         public Frequency Frequency { get => frequency; set => frequency = value; }
 
         /// <summary>
-        /// Показывает дату выхода журнала
+        /// Выдаёт ссылку на список статей в журнале
         /// </summary>
-        public DateTime ReleaseDate
-        {
-            get => releaseDate;
-            set => releaseDate = value.Date;
-        }
-
-        /// <summary>
-        /// Показывает тираж журнала
-        /// </summary>
-        /// <value>Любое <see cref="int"/> положительное число, включая ноль</value>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
-        public int ReleaseNum
-        {
-            get => releaseNum;
-            set
-            {
-                if (value >= 0)
-                    releaseNum = value;
-                else
-                    throw new ArgumentOutOfRangeException(nameof(value),"Тираж не может быть отрицательным");
-            }
-        }
-
-
-        /// <summary>
-        /// Выдаёт ссылку на массив статей в журнале
-        /// </summary>
-        /// <value>Любая не null ссылка</value>
+        /// <value>Любая не <see langword="null"/> ссылка</value>
         /// <exception cref="ArgumentNullException"></exception>
         //Распять это недорозумение на кресте в знак покаяния за такой грех и пускай данный позор будет смыт его кровью.
-        public Article[] Articles
+        public ArrayList Articles
         {
-            get => articleList;
+            get => articlesList;
             set
             {
                 if (value is null)
                     throw new ArgumentNullException(nameof(value), "null недопустим для присвоение массиву");
-                articleList = value;
+                articlesList = value;
+            }
+        }
+
+        /// <summary>
+        /// Выдаёт ссылку на список редакторов в журнале
+        /// </summary>
+        /// <value>Любая не <see langword="null"/> ссылка</value>
+        /// <exception cref="ArgumentNullException"></exception>
+        //О, а это тоже распять надо
+        public ArrayList Editors
+        {
+            get => editorsList;
+            set
+            {
+                if (value is null)
+                    throw new ArgumentNullException(nameof(value), "null недопустим для присвоение массиву");
+                editorsList = value;
             }
         }
 
@@ -95,30 +63,69 @@ namespace GroupProject1
         {
             get
             {
-                if (articleList.Length == 0)
+                if (articlesList.Count == 0)
                     return 0;
 
                 double AvRating = 0;
-                for (int i = 0; i < articleList.Length; i++)
-                    AvRating += articleList[i].Rating;
-                return AvRating / articleList.Length;
+                for (int i = 0; i < articlesList.Count; i++)
+                {
+                    if (articlesList[i] is not Article || articlesList[i] is null) continue;
+                    Article buf = (Article)articlesList[i]!;
+                    AvRating += buf.Rating;
+                }
+
+                return AvRating / articlesList.Count;
             }
         }
-        
-        private string FriquencyToString => frequency switch
+
+        /// <summary>
+        /// Возвращает рейтинг журнала
+        /// </summary>
+        /// <value>Принимает <see langword="double"/> значения от 0 до 10</value>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        public double Rating
+        {
+            get => rating;
+            set
+            {
+                if (value < 0 || value > 10)
+                    throw new ArgumentOutOfRangeException(nameof(value), "Рейтинг имеет диапазон от 0 до 10");
+                rating = value;
+            }
+        }
+
+        /// <summary>
+        /// Свойство для возврата или записи объекта Edition внутрь Magazine <br/>
+        /// При введении Edition объект перезапишет все поля, которые были в Edition
+        /// </summary>
+        /// <returns>Объект Edition с данными Magazine</returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public Edition Edition
+        {
+            get => new(Name, ReleaseDate, ReleaseNum);
+            set
+            {
+                if(value is null) throw new ArgumentNullException(nameof(value), "Не допускается null в запись edition");
+                Name = value.Name;
+                ReleaseDate = value.ReleaseDate;
+                ReleaseNum = value.ReleaseNum;
+            }
+        }
+
+        private string FrequencyToString => frequency switch
         {
             Frequency.Weekly => "еженедельная",
             Frequency.Monthly => "ежемесячная",
             Frequency.Yearly => "ежегодная",
             _ => "null"
         };
-        #endregion
+        #endregion //Конец свойств//
 
         /// <summary>
         /// Инициализирует поля значениями по умолчанию
         /// </summary>
-        /// <returns>Журнал с именем unknowns, еженедельной частотой выхода, вышедший сегодня, не создав ни единого журнала и не имея статей внутри его</returns>
-        public Magazine() { }
+        /// <returns>Журнал с именем unknowns, еженедельной частотой выхода, вышедший сегодня, с рейтингом 0, не создав ни единого журнала и не имея статей внутри его</returns>
+        public Magazine() : base() { }
 
         /// <summary>
         /// Создаёт журнал с параметрами
@@ -126,18 +133,16 @@ namespace GroupProject1
         /// <exception cref="ArgumentException"></exception>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="ArgumentOutOfRangeException"></exception>
-        public Magazine(string name, Frequency frequency, DateTime releaseDate, int releaseNum)
+        public Magazine(string name, Frequency frequency, DateTime releaseDate, int releaseNum, double rating) : base(name, releaseDate, releaseNum)
         {
-            Name = name;
             Frequency = frequency;
-            ReleaseDate = releaseDate;
-            ReleaseNum = releaseNum;
+            Rating = rating;
         }
 
         /// <summary>
         /// Сравнивает текущую частоту с частотой, которую ввели как индекс
         /// </summary>
-        /// <returns>true, если совпадают, иначе false</returns>
+        /// <returns><see langword="true"/>, если совпадают, иначе <see langword="false"/></returns>
         public bool this[Frequency other] => frequency == other;
 
         /// <summary>
@@ -145,21 +150,35 @@ namespace GroupProject1
         /// </summary>
         public void AddArticles(params Article[] articles)
         {
-            int bufLength = articleList.Length;
+            if (articles is null) return;
+            foreach (Article article in articles)
+                articlesList.Add(article);
+        }
 
-            Array.Resize(ref articleList, bufLength + articles.Length);
-            Array.Copy(articles, 0, articleList, bufLength, articles.Length);
+        /// <summary>
+        /// Добавляет людей в текущий массив
+        /// </summary>
+        public void AddEditors(params Person[] editors)
+        {
+            if (editors is null) return;
+            foreach (Person editor in editors)
+                editorsList.Add(editor);
         }
 
         /// <summary>
         /// Метод создания строки со всеми данными полей
         /// </summary>
-        /// <returns>Полная строка с именем, частотой выхода, датой выхода, тиражом и списком статей в журнале</returns>
+        /// <returns>Полная строка с именем, частотой выхода, датой выхода, тиражом и списком статей в журнале и её редакторов</returns>
         public override string ToString()
         {
-            string result = $"Имя журнала: {name}, частота выхода {FriquencyToString}, дата выхода: {releaseDate.Date}, тираж: {releaseNum}.\nСписок статей в журнале:\n";
+            string result = base.ToString() + $", частота выхода {FrequencyToString}.\nСписок статей в журнале:\n";
 
-            foreach (Article i in articleList)
+            foreach (Article i in articlesList)
+                result += i.ToString() + '\n';
+
+            result += "\nСписок редакторов журнала:\n";
+
+            foreach (Person i in editorsList)
                 result += i.ToString() + '\n';
 
             return result;
@@ -169,6 +188,82 @@ namespace GroupProject1
         /// Сокращённый метод вывода строки с информацией о полях
         /// </summary>
         /// <returns>Строка с именем, частотой выхода, датой выхода, тиражом и средним рейтингом</returns>
-        public virtual string ToShortString() => $"Имя журнала: {name}, частота выхода {FriquencyToString}, дата выхода: {releaseDate.Date}, тираж: {releaseNum}, средняя оценка: {AverageRating}";
+        public virtual string ToShortString() => base.ToString() + $", частота выхода {FrequencyToString}, средняя оценка: {AverageRating}";
+
+        /// <summary>
+        /// Создаёт объект, копирующий всю информацию этого объекта
+        /// </summary>
+        public override object DeepCopy()
+        {
+            Magazine copy = new Magazine(Name, Frequency, ReleaseDate, ReleaseNum, Rating);
+
+            foreach (Article i in articlesList)
+                copy.articlesList.Add(i.DeepCopy());
+
+            foreach (Person i in editorsList)
+                copy.editorsList.Add(i.DeepCopy());
+
+            return copy;
+        }
+
+        public IEnumerator GetEnumerator() => new MagazineNumerator(this);
+        
+        /// <summary>
+        /// Метод, перебирающий рейтинги через итератор с определённым условием
+        /// </summary>
+        /// <returns>Все рейтинги, которые больше введённого числа <paramref name="rating"/></returns>
+        public IEnumerable<Article> RatingGreaterThan(double rating)
+        {
+            foreach (Article i in articlesList)
+                if (i.Rating > rating)
+                    yield return i;
+        }
+
+
+        /// <summary>
+        /// Метод, перебирающий имена статей через итератор с определённым условием
+        /// </summary>
+        /// <returns>Все статьи, которые которые имеют подстроку <paramref name="substring"/></returns>
+        public IEnumerable<Article> ContainsSubstring(string substring)
+        {
+            foreach (Article i in articlesList)
+                if (i.Title.Contains(substring))
+                    yield return i;
+        }
+
+        /// <summary>
+        /// Метод, выдающий перечисление только тех статей, редакторы которых равны с редакторами журнала
+        /// </summary>
+        /// <returns>Всех редакторов, которые являются редакторами из статей</returns>
+        public IEnumerable ArticlesByEditors()
+        {
+            foreach (Article article in articlesList)
+                foreach (Person editor in editorsList)
+                    if (article.Author == editor)
+                    {
+                        yield return article;
+                        break;
+                    }
+        }
+
+        /// <summary>
+        /// Метод, выдающий перечисление только тех статей, редакторы которых не равны с редакторами журнала
+        /// </summary>
+        /// <returns>Всех редакторов, которые не являются редакторами из статей</returns>
+        public IEnumerable EditorsWithoutArticles()
+        {
+            foreach(Person editor in editorsList)
+            {
+                bool hasArticle = false;
+                foreach(Article article in articlesList)
+                    if(article.Author == editor)
+                    {
+                        hasArticle = true;
+                        break;
+                    }
+                if (!hasArticle)
+                    yield return editor;
+            }
+        }
     }
 }
